@@ -4,33 +4,9 @@
 Book-Recommendation-System
 
 # Problem Description
+With the rapid growth of online platforms such as e-commerce and digital content services, users are exposed to a large amount of information, making it difficult to find relevant items efficiently. Recommender systems address this challenge by analyzing user behavior and preferences to provide personalized suggestions.
 
-During the last few decades, with the rise of YouTube,
-Amazon, Netflix, and many other such web services, 
-recommender systems have taken more and more place in our
-lives. From e-commerce (suggest to buyers articles that 
-could interest them) to online advertisement (suggest to 
-users the right contents, matching their preferences),
-recommender systems are today unavoidable in our daily
-online journeys. By analyzing the problems with ‘Book 
-Recommendation System’ feature, how we can predict the 
-best recommendation for users according to their items 
-approach.
-
-A recommendation system helps an organization to create
-loyal customers and build trust by them desired products 
-and services for which they came on your site. The 
-recommendation system today is so powerful that they
-can handle the new customer too who has visited the site for the first time. They recommend the products which
-are currently trending or highly rated and they can also 
-recommend the products which bring maximum profit to the
-company. Providing specific data analysis and prediction to done 
-with this data. The main objective is to built a predictive
-recommender model, which could help in predicting –  how
-we can predict the best recommendation for users according 
-to their items approach. This would help us in providing 
-better recommendation item to a right specific users.
-
+The objective of the Book Recommendation System is to develop a predictive model that recommends relevant books to users based on their historical ratings and item similarity. By implementing an item-based collaborative filtering approach, the system aims to improve user experience by identifying patterns in user preferences and suggesting the most appropriate books, even for new or infrequent users.
 # Data Description
 
 We've three dataset - 
@@ -67,71 +43,15 @@ Image-URL-L)
 
 # Summary of Project
 
-A book recommendation system is a type of recommendation 
-system where we have to recommend similar books to the 
-reader based on his interest. We’ve all record and data
- with three different dataset –  Book dataset (ISBN, 
- Book-Title, Book-Author, Year-Of-Publication, Publisher,
-  Image-URL-S, Image-URL-M, Image-URL-L); Users dataset 
-  (User-ID, Location, Age); Ratings dataset (User-ID, ISBN,
-   Book-Rating). Providing specific data analysis and 
-   prediction to done with this data. The main objective
-is to build a predictive recommender model, which could help
- in predicting –  how we can predict the best recommendation
-for users according to their items approach. This would help
- us in providing better recommendation item to a right
-  specific user.
+A book recommendation system is designed to suggest relevant books to users based on their interests and historical interactions. The dataset used for this project consists of three main components: Book data (ISBN, title, author, publication year, publisher), User data (user ID, location, age), and Ratings data (user ID, ISBN, rating).
 
-As the first step, I performed data preparation 
-(i.e data cleaning and feature engineering) and EDA part.
- The book_data, users_data and ratings_data dataset was an
-  important dataset to gets smaller insights from its. 
-  Analysis feature like book_title, book_author, publisher,
-   year_of_publication, age, book_rating were important to 
-get some insights. Some of the null values were present in 
-feature data, we replaced with mean of that particular 
-feature. Deal with mismatch feature like book_title, 
-book_author, year_of_publication, publisher. 
-Only considering age between 5-90 we took users data to 
-analysis and perform recommendation on it.
+The primary objective was to build a predictive recommender model capable of identifying the most suitable books for each user using an item-based approach. Initially, data preprocessing steps such as cleaning missing values, resolving inconsistencies across features, and performing feature engineering were conducted. Exploratory Data Analysis (EDA) was performed on attributes such as book title, author, publication year, age, and rating distribution. User records with unrealistic age values were filtered to improve data quality.
 
-After data preparation, building recommendation system based 
-on popularity (i.e ratings). These recommendations are
- usually given to every user irrespective of personal 
- characterization. Merged book_data dataset and 
- ratings_explicit. Considering ISBNs that were explicitly 
- rated for this recommendation system.
+A popularity-based recommendation model was first developed using highly rated books from explicitly rated ISBN records. Following this, collaborative filtering techniques were implemented. Memory-based collaborative filtering was applied using cosine similarity to compute both user-based and item-based similarities.
 
-The third step was to do Collaborative Filtering - Memory 
-based approach was our first trial on train and test dataset
- which uses the memory of previous users interactions to 
- compute users similarities based on items they’ve interacted
-  (i.e user-based approach) or compute items similarities 
-based on the users that have interacted with them 
-(i.e item-based approach). Applying cosine similarity to make
- item-item similarity need to take transpose of matrix. 
- This matrix would help in manage train-test matrix. After 
-all views predictions based on similarity, we find 
-recommendation on it based on score. Model-based 
-collaborative filtering algorithms provide item 
-recommendation by first developing a model of user ratings. 
-We use Latent Factor Model called Singular Value Decomposition
-(SVD). SVD made dimensionality reduction technique in machine
-learning. SVD is a matrix factorization technique. It made us
-reduces the number of features of a dataset by reducing the 
-space dimension from N-dimension to K-dimension (where K<N). 
-SVD uses a matrix structure where each row represents a user,
-and each column represents an item. The elements of this matrix
-are the ratings that are given to items by users.
+To further improve recommendation performance, a model-based approach using Singular Value Decomposition (SVD) was implemented. SVD performs matrix factorization and dimensionality reduction by representing user-item interactions in a reduced latent feature space. The model was evaluated using RMSE, where the memory-based approaches showed similar scores (~7.99), while the SVD model significantly improved performance with an RMSE of approximately 1.63.
 
-Model evaluation metrics is important to distinguish the 
-best collaborative filtering – either by memory based or 
-model based approach. The memory based approach – Cosine 
-Similarity shows RMSE score for item based CF is 7.99 and 
-for user based CF it shows 7.99. The score is slightly 
-similar. Model based collaborative filtering made it better
-score with Latent Factor Model called SVD. The score 
-improved to 1.63 for both SVD RMSE and accuracy score.
+This system demonstrates how combining data preprocessing, similarity-based methods, and latent factor models can enhance personalized recommendation accuracy.
 
 
 # Machine Learning (Unsupervised) Data Pipeline
